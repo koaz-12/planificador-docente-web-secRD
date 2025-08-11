@@ -1,0 +1,207 @@
+/* --- ESTILOS GENERALES Y DE PÁGINA --- */
+body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; background-color: #f4f4f4; color: #333; line-height: 1.5; }
+.container { max-width: 1200px; margin: 20px auto; padding: 40px; background-color: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1); border: 1px solid #ccc; }
+h1, h2 { text-align: center; font-weight: bold; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+th, td { border: 1px solid #333; padding: 8px; text-align: left; vertical-align: top; }
+th { background-color: #f2f2f2; font-weight: bold; text-align: center; }
+input[type="text"], textarea, select { width: 100%; border: 1px solid #ddd; padding: 6px; border-radius: 4px; background-color: #fff; font-family: inherit; font-size: inherit; margin: 0; box-sizing: border-box; }
+textarea { resize: vertical; }
+input[type="text"]:focus, textarea:focus, select:focus { outline: 1px solid #4a6a8a; border-color: #4a6a8a; }
+label { font-weight: bold; display: block; }
+.hidden { display: none !important; }
+
+/* --- ENCABEZADO Y FILAS DE FORMULARIO --- */
+.encabezado-form { display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px; }
+.fila-form { display: flex; align-items: center; gap: 10px; }
+.fila-form label { flex-shrink: 0; width: 150px; } /* Ancho fijo para las etiquetas */
+.fila-form .input-wrapper { flex-grow: 1; /* El wrapper crece para llenar el espacio */ }
+.multiple-campos { justify-content: space-between; }
+.multiple-campos label { width: auto; margin-left: 15px; }
+.multiple-campos label:first-child { margin-left: 0; }
+.multiple-campos .input-flexible { flex-grow: 1; }
+.multiple-campos .input-corto { flex-grow: 0; width: 150px; }
+
+/* ====================================================================== */
+/* ===== INICIO SECCIÓN CORREGIDA: ESTILOS PARA SUGERENCIAS ===== */
+/* ====================================================================== */
+
+/* El contenedor para un input con sugerencias. Es el ancla de posicionamiento. */
+.input-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* Para celdas de tabla, asegura que el contenido se estire */
+    display: flex;
+    flex-direction: column;
+}
+
+/* El textarea debe crecer para llenar el espacio del wrapper */
+.input-wrapper textarea {
+    flex-grow: 1;
+    min-height: 100px; /* Un alto mínimo para los textareas */
+}
+
+/* Panel de Sugerencias */
+.panel-sugerencias {
+    display: none;
+    position: absolute;
+    top: 100%; /* Se posiciona al 100% de la altura del input/textarea */
+    left: 0;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    z-index: 100;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.panel-sugerencias.visible { display: block; }
+.item-sugerencia { padding: 10px; cursor: pointer; border-bottom: 1px solid #eee; font-size: 0.9em; }
+.item-sugerencia:last-child { border-bottom: none; }
+.item-sugerencia:hover { background-color: #f0f0f0; }
+
+.item-sugerencia.usado { text-decoration: line-through; color: #b0b0b0; background-color: #f8f8f8; cursor: not-allowed; }
+.item-sugerencia.usado:hover { background-color: #f8f8f8; }
+
+/* ====================================================================== */
+/* ===== FIN SECCIÓN CORREGIDA: ESTILOS PARA SUGERENCIAS ===== */
+/* ====================================================================== */
+
+/* --- OTROS ESTILOS --- */
+.campo-ia-container { position: relative; margin-bottom: 20px; }
+.btn-ia { position: absolute; top: 2px; right: 5px; background: none; border: none; font-size: 1.5em; cursor: pointer; padding: 0; line-height: 1; z-index: 5; }
+.texto-centralizado-estatico { text-align: center; font-weight: bold; font-size: 1.1em; margin: 25px 0; }
+.titulo-seccion-centralizado { text-align: center; font-weight: bold; font-size: 1.2em; margin-top: 40px; margin-bottom: 20px; border-top: 1px solid #ccc; padding-top: 20px; }
+
+/* --- TABLA SECUENCIAS --- */
+.secuencia-container {
+    margin-bottom: 30px;
+}
+.secuencia-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 20px;
+}
+.campo-fecha {
+    flex-basis: 250px;
+}
+.campo-titulo {
+    flex-grow: 1;
+}
+.col-momento {
+    width: 10%;
+    text-align: center;
+    vertical-align: middle !important;
+}
+.col-actividad { width: 26%; }
+.col-evidencia { width: 16%; }
+.col-tecnica { width: 16%; }
+.col-recursos { width: 16%; }
+.col-metacognicion { width: 16%; }
+
+/* --- BOTONES DE ACCIÓN PRINCIPALES --- */
+.action-buttons {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    border-top: 2px dashed #ccc;
+}
+#btnAnadirSecuencia {
+    margin-bottom: 20px;
+}
+.action-buttons button, #btnAnadirSecuencia {
+    background-color: #4a6a8a;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+}
+.action-buttons button:hover, #btnAnadirSecuencia:hover {
+    background-color: #3b556e;
+}
+#btnLimpiar {
+    background-color: #c82333;
+}
+#btnLimpiar:hover {
+    background-color: #a21b29;
+}
+
+/* --- UI: SPINNER, NOTIFICACIÓN, MODAL --- */
+#loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #3498db;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+#notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #28a745;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    z-index: 1001;
+    transition: opacity 0.5s;
+}
+#notification.error {
+    background-color: #c82333;
+}
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+.modal-contenido {
+    background: white;
+    padding: 25px;
+    border-radius: 5px;
+    width: 90%;
+    max-width: 600px;
+}
+.plan-guardada {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+#btn-cerrar-modal {
+    margin-top: 15px;
+}

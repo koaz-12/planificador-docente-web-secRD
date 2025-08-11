@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificador Docente Web v2.8 (Final)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>ESQUEMA DE PLANIFICACIÓN UNIDAD DE APRENDIZAJE</h1>
+        
+        <form id="planificacionForm">
+            <!-- ENCABEZADO ESTRUCTURADO -->
+            <div class="encabezado-form">
+                <div class="fila-form">
+                    <label for="centro_educativo"><strong>Centro Educativo:</strong></label>
+                    <input type="text" id="centro_educativo" name="centro_educativo">
+                </div>
+                <div class="fila-form multiple-campos">
+                    <label for="nombre_docente"><strong>Nombre del Docente:</strong></label>
+                    <input type="text" id="nombre_docente" name="nombre_docente" class="input-flexible">
+                    
+                    <label for="grado"><strong>Grado:</strong></label>
+                    <select id="grado" name="grado" class="input-corto">
+                        <option value="" disabled selected>-- Selecciona --</option>
+                        <option value="sec-1">1ro de Secundaria</option>
+                        <option value="sec-2">2do de Secundaria</option>
+                        <option value="sec-3">3ro de Secundaria</option>
+                        <option value="sec-4">4to de Secundaria</option>
+                        <option value="sec-5">5to de Secundaria</option>
+                        <option value="sec-6">6to de Secundaria</option>
+                    </select>
+
+                    <label for="secciones"><strong>Secciones:</strong></label>
+                    <input type="text" id="secciones" name="secciones" class="input-corto">
+
+                    <label for="asignatura"><strong>Asignatura:</strong></label>
+                    <input type="text" id="asignatura" name="asignatura" value="Educación Física" class="input-flexible">
+                </div>
+                <!-- [ESTRUCTURA CORREGIDA] -->
+                <div class="fila-form">
+                    <label for="titulo_unidad"><strong>Título de Unidad:</strong></label>
+                    <div class="input-wrapper">
+                        <input type="text" id="titulo_unidad" name="titulo_unidad" class="input-principal con-sugerencia" data-tipo="titulosUnidad">
+                        <div class="panel-sugerencias"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SITUACIÓN DE APRENDIZAJE -->
+            <div class="campo-ia-container">
+                <label for="situacion_aprendizaje"><strong>Situación de Aprendizaje:</strong></label>
+                <button type="button" id="btnGenerarSituacion" class="btn-ia">✨</button>
+                <textarea id="situacion_aprendizaje" name="situacion_aprendizaje" rows="6"></textarea>
+            </div>
+            
+            <!-- COMPONENTE CURRICULAR Y EJES -->
+            <p class="texto-centralizado-estatico">Componente curricular Asignatura: Educación Física</p>
+            <!-- [ESTRUCTURA CORREGIDA] -->
+            <div class="fila-form">
+                <label for="ejes_transversales"><strong>Ejes Transversales:</strong></label>
+                 <div class="input-wrapper">
+                    <textarea id="ejes_transversales" name="ejes_transversales" rows="3" class="input-principal con-sugerencia" data-tipo="ejesTransversales"></textarea>
+                    <div class="panel-sugerencias"></div>
+                </div>
+            </div>
+
+            <!-- TABLA PRINCIPAL DE COMPETENCIAS Y CONTENIDOS -->
+            <table class="tabla-principal">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Competencias Fundamentales y Específicas</th>
+                        <th rowspan="2">Indicadores de Logro</th>
+                        <th colspan="3">Contenidos</th>
+                    </tr>
+                    <tr>
+                        <th>Conceptos</th>
+                        <th>Procedimientos</th>
+                        <th>Actitudes y Valores</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CE-EF1-Comunicativa:</strong><textarea name="competencia_cef1" id="competencia_cef1" rows="4"></textarea></td>
+                        <td><div class="input-wrapper"><textarea name="indicadores_cef1" id="indicadores_cef1" rows="5" class="con-sugerencia" data-tipo="indicadores_cef1"></textarea><div class="panel-sugerencias"></div></div></td>
+                        <td rowspan="7"><div class="input-wrapper"><textarea name="contenidos_conceptos" id="contenidos_conceptos" rows="25" class="con-sugerencia" data-tipo="conceptos"></textarea><div class="panel-sugerencias"></div></div></td>
+                        <td rowspan="7"><div class="input-wrapper"><textarea name="contenidos_procedimientos" id="contenidos_procedimientos" rows="25" class="con-sugerencia" data-tipo="procedimientos"></textarea><div class="panel-sugerencias"></div></div></td>
+                        <td rowspan="7"><div class="input-wrapper"><textarea name="contenidos_actitudes" id="contenidos_actitudes" rows="25" class="con-sugerencia" data-tipo="actitudesValores"></textarea><div class="panel-sugerencias"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CE-EF2-Pensamiento Lógico...:</strong><textarea name="competencia_cef2" id="competencia_cef2" rows="4"></textarea></td>
+                        <td><div class="input-wrapper"><textarea name="indicadores_cef2" id="indicadores_cef2" rows="5" class="con-sugerencia" data-tipo="indicadores_cef2"></textarea><div class="panel-sugerencias"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CE-EF3-Resolución de Problemas:</strong><textarea name="competencia_cef3" id="competencia_cef3" rows="4"></textarea></td>
+                        <td><div class="input-wrapper"><textarea name="indicadores_cef3" id="indicadores_cef3" rows="5" class="con-sugerencia" data-tipo="indicadores_cef3"></textarea><div class="panel-sugerencias"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CE-EF4-Ética y Ciudadana:</strong><textarea name="competencia_cef4" id="competencia_cef4" rows="4"></textarea></td>
+                        <td><div class="input-wrapper"><textarea name="indicadores_cef4" id="indicadores_cef4" rows="5" class="con-sugerencia" data-tipo="indicadores_cef4"></textarea><div class="panel-sugerencias"></div></div></td>
+                    </tr>
+                     <tr>
+                        <td><strong>CE-EF5-Científica y Tecnológica:</strong><textarea name="competencia_cef5" id="competencia_cef5" rows="4"></textarea></td>
+                        <td><div class="input-wrapper"><textarea name="indicadores_cef5" id="indicadores_cef5" rows="5" class="con-sugerencia" data-tipo="indicadores_cef5"></textarea><div class="panel-sugerencias"></div></div></td>
+                    </tr>
+                     <tr>
+                        <td><strong>CE-EF6-Ambiental y de la Salud:</strong><textarea name="competencia_cef6" id="competencia_cef6" rows="4"></textarea></td>
+                        <td><div class="input-wrapper"><textarea name="indicadores_cef6" id="indicadores_cef6" rows="5" class="con-sugerencia" data-tipo="indicadores_cef6"></textarea><div class="panel-sugerencias"></div></div></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CE-EF7-Desarrollo Personal...:</strong><textarea name="competencia_cef7" id="competencia_cef7" rows="4"></textarea></td>
+                        <td><div class="input-wrapper"><textarea name="indicadores_cef7" id="indicadores_cef7" rows="5" class="con-sugerencia" data-tipo="indicadores_cef7"></textarea><div class="panel-sugerencias"></div></div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <label for="estrategias"><strong>Estrategia de enseñanza y de aprendizaje:</strong></label>
+            <textarea id="estrategias" name="estrategias" rows="4"></textarea>
+
+            <h2 class="titulo-seccion-centralizado">Secuencias didácticas</h2>
+            <!-- ... resto del HTML sin cambios ... -->
+            <div id="contenedor-secuencias">
+                <div class="secuencia-container" data-sequence-index="1">
+                    <div class="secuencia-header">
+                        <div class="campo-fecha"><strong>Fecha:</strong><input type="text" name="secuencia_1_fecha" class="input-fecha"></div>
+                        <div class="campo-titulo"><strong>Secuencia Didáctica no. <span class="seq-num">1</span>:</strong><input type="text" name="secuencia_1_titulo" class="input-titulo-secuencia" placeholder="Escribe el título aquí..."></div>
+                    </div>
+                    <table class="tabla-secuencia">
+                        <thead>
+                            <tr>
+                                <th class="col-momento">Momentos Didácticos</th>
+                                <th class="col-actividad">Actividades de Aprendizaje</th>
+                                <th class="col-evidencia">Evidencias de aprendizaje</th>
+                                <th class="col-tecnica">Técnicas e Instrumentos</th>
+                                <th class="col-recursos">Recursos</th>
+                                <th class="col-metacognicion">Metacognición</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="celda-momento"><strong>Inicio</strong></td>
+                                <td><textarea name="secuencia_1_inicio_act" rows="4"></textarea></td>
+                                <td><textarea name="secuencia_1_inicio_evi" rows="4"></textarea></td>
+                                <td><textarea name="secuencia_1_inicio_tec" rows="4"></textarea></td>
+                                <td><textarea name="secuencia_1_inicio_rec" rows="4"></textarea></td>
+                                <td><textarea name="secuencia_1_inicio_meta" rows="4"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td class="celda-momento"><strong>Desarrollo</strong></td>
+                                <td><textarea name="secuencia_1_desarrollo_act" rows="6"></textarea></td>
+                                <td><textarea name="secuencia_1_desarrollo_evi" rows="6"></textarea></td>
+                                <td><textarea name="secuencia_1_desarrollo_tec" rows="6"></textarea></td>
+                                <td><textarea name="secuencia_1_desarrollo_rec" rows="6"></textarea></td>
+                                <td><textarea name="secuencia_1_desarrollo_meta" rows="6"></textarea></td>
+                            </tr>
+                            <tr>
+                                <td class="celda-momento"><strong>Cierre</strong></td>
+                                <td><textarea name="secuencia_1_cierre_act" rows="4"></textarea></td>
+                                <td><textarea name="secuencia_1_cierre_evi" rows="4"></textarea></td>
+                                <td><textarea name="secuencia_1_cierre_tec" rows="4"></textarea></td>
+                                <td><textarea name="secuencia_1_cierre_rec" rows="4"></textarea></td>
+                                <td><textarea name="secuencia_1_cierre_meta" rows="4"></textarea></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <button type="button" id="btnAnadirSecuencia">+ Añadir Secuencia Didáctica</button>
+        </form>
+
+        <div class="action-buttons">
+            <button type="button" id="btnGuardar">💾 Guardar</button>
+            <button type="button" id="btnCargar">📂 Cargar</button>
+            <button type="button" id="btnExportarDocx">📄 Exportar a .DOCX</button>
+            <button type="button" id="btnExportarPdf">📄 Exportar a .PDF</button>
+            <button type="button" id="btnLimpiar">🧹 Limpiar</button>
+        </div>
+    </div>
+
+    <div id="loading-overlay" class="hidden"><div class="spinner"></div></div>
+    <div id="notification" class="hidden"></div>
+    
+    <script src="curriculum-db.js"></script>
+    <script src="pizzip.min.js"></script>
+    <script src="docxtemplater.min.js"></script>
+    <script src="renderer.js"></script>
+</body>
+</html>
